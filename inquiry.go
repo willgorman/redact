@@ -91,10 +91,10 @@ func (inq *Inquiry) redact(copy, original reflect.Value) {
 		copy.Set(reflect.MakeMap(original.Type()))
 		for _, key := range original.MapKeys() {
 			if inq.isSecretField(key.Interface().(string)) {
-				// if the original value is a zero value we can keep the key
+				// if the original value is null or a zero value we can keep the key
 				// since there's nothing redactible there
 				originalValue := original.MapIndex(key)
-				if originalValue.CanInterface() && originalValue.Elem().IsZero() {
+				if elem := originalValue.Elem(); originalValue.CanInterface() && (!elem.IsValid() || elem.IsZero()) {
 					copy.SetMapIndex(key, originalValue)
 				} else {
 					copy.SetMapIndex(key, reflect.ValueOf("*********"))
@@ -122,6 +122,9 @@ func (inq *Inquiry) Redact(data []byte) ([]byte, error) {
 	err := json.Unmarshal(data, &structData)
 	if err != nil {
 		return inq.redactValue(data), nil
+	}
+	if structData == nil {
+		return data, nil
 	}
 	original := reflect.ValueOf(structData)
 	copy := reflect.New(original.Type()).Elem()

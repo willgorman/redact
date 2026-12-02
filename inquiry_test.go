@@ -56,6 +56,8 @@ func TestInquiryRedact(t *testing.T) {
 }`,
 		},
 		{`{"name": null}`, `{"name": null}`},
+		{`{"address": null}`, `{"address": null}`},
+		{`null`, `null`},
 	}
 
 	inq := New()
