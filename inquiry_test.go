@@ -40,6 +40,7 @@ func TestInquiryRedact(t *testing.T) {
 }`,
 			`{
 	"name": "#REDACTED#",
+	"address": "*********",
 	"quote": "There is a ###### about #REDACTED# in this quote",
 	"phrases": [
 		"This phrase is ok",
@@ -48,6 +49,7 @@ func TestInquiryRedact(t *testing.T) {
 	"articles": [
 		{
 			"title": "Article 01",
+			"date": "*********",
 			"content": "This article has a ######"
 		}
 	]

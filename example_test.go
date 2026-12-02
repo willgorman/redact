@@ -62,5 +62,5 @@ func ExampleInquiry_Redact() {
 
 	// Output:
 	// This text has more than one type of ██████. Here is someone's  ███████████
-	// {"Name":"Wilson","quote":"We all have ███████"}
+	// {"Name":"Wilson","SSN":"*********","create_date":"*********","modify_date":"*********","quote":"We all have ███████"}
 }
